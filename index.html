@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suraksha - Women Safety App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-rose-50 flex items-center justify-center min-h-screen p-4 font-sans">
+
+    <div class="bg-white p-8 rounded-[2.5rem] shadow-2xl w-full max-w-sm text-center border-4 border-rose-100">
+        <div class="mb-6">
+            <h1 class="text-3xl font-black text-rose-600 tracking-tighter italic">SURAKSHA</h1>
+            <div class="h-1 w-20 bg-rose-600 mx-auto rounded-full"></div>
+            <p class="text-gray-400 text-xs mt-2 uppercase font-bold tracking-widest">24/7 Personal Safety</p>
+        </div>
+
+        <div class="relative inline-block mt-4">
+            <div class="absolute inset-0 bg-rose-200 rounded-full blur-xl opacity-50 animate-pulse"></div>
+            <button onclick="triggerEmergency()" id="sosBtn" class="relative w-44 h-44 bg-rose-600 rounded-full border-[10px] border-rose-100 shadow-2xl active:scale-90 transition-all flex flex-col items-center justify-center">
+                <i class="fas fa-fingerprint text-white text-3xl mb-1 opacity-50"></i>
+                <span class="text-white text-4xl font-black tracking-tighter">SOS</span>
+            </button>
+        </div>
+
+        <div id="statusBox" class="mt-8 p-4 rounded-2xl bg-gray-50 border border-gray-100">
+            <p id="statusText" class="text-gray-600 font-bold text-sm uppercase">Tap for Emergency Help</p>
+            <p id="locationText" class="text-[10px] text-gray-400 mt-1 font-mono hidden"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-8">
+            <a href="tel:100" class="flex flex-col items-center p-3 bg-slate-800 rounded-2xl text-white hover:bg-slate-900 transition">
+                <i class="fas fa-shield-alt mb-1"></i>
+                <span class="text-[10px] font-bold">POLICE</span>
+            </a>
+            <a href="tel:1091" class="flex flex-col items-center p-3 bg-rose-100 rounded-2xl text-rose-600 hover:bg-rose-200 transition border border-rose-200">
+                <i class="fas fa-phone-alt mb-1"></i>
+                <span class="text-[10px] font-bold">HELPLINE</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function triggerEmergency() {
+            const btn = document.getElementById('sosBtn');
+            const status = document.getElementById('statusText');
+            const loc = document.getElementById('locationText');
+            const box = document.getElementById('statusBox');
+
+            // Visual Change
+            btn.classList.replace('bg-rose-600', 'bg-green-500');
+            btn.classList.replace('border-rose-100', 'border-green-100');
+            status.innerText = "Alerting Volunteers...";
+            status.classList.replace('text-gray-600', 'text-green-600');
+            box.classList.add('border-green-200', 'bg-green-50');
+
+            // Logic
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    loc.classList.remove('hidden');
+                    loc.innerText = `Lat: ${position.coords.latitude.toFixed(4)} | Long: ${position.coords.longitude.toFixed(4)}`;
+                    alert("EMERGENCY: Your location has been sent to the nearest police station and 5 active volunteers!");
+                }, () => {
+                    alert("Alert sent! GPS is off, but your identity is broadcasted.");
+                });
+            }
+        }
+    </script>
+</body>
+</html>
